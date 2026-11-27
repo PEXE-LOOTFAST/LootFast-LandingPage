@@ -25,9 +25,9 @@ Import repo `PEXE-LOOTFAST/LootFast-LandingPage`. Chọn framework `Other`, root
 
 - `index.html`: nội dung và SEO
 - `style.css`: giao diện responsive, trạng thái focus, reduced motion
-- `app.js`: menu di động, animation, năm bản quyền
+- `app.js`: menu di động, hiệu ứng xuất hiện, đánh dấu mục đang đọc, năm bản quyền
 - `404.html`: trang lỗi
-- `assets/`: ảnh và favicon
+- `assets/`: ảnh (`food.jpg` gốc cho og:image, `food-800.webp`/`food-1400.webp` cho hero) và favicon
 - `vercel.json`: cấu hình web tĩnh
 
-Ảnh minh họa: https://images.unsplash.com/photo-1547592180-85f173990554. Font Manrope tải từ Google Fonts. Biểu tượng thương hiệu trên web là wordmark và dấu mũi tên tạm dựng, cần đối chiếu bộ nhận diện chính thức.
+Ảnh minh họa: https://images.unsplash.com/photo-1547592180-85f173990554. Font Be Vietnam Pro tải từ Google Fonts. Biểu tượng thương hiệu trên web là wordmark và dấu mũi tên tạm dựng, cần đối chiếu bộ nhận diện chính thức. Các thẻ "Suất ăn cuối ngày" / "Đã đặt giữ" ở hero là giao diện minh họa, nên thay bằng ảnh chụp ứng dụng thật khi có.
