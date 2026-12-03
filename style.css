@@ -989,7 +989,8 @@ details[open] .faq-toggle::after { transform: rotate(0deg); }
   letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
-.doc h3 { margin: 26px 0 10px; font-size: 1.12rem; }
+.doc h3 { margin: 26px 0 8px; font-size: 1.12rem; }
+.doc h2 + h3 { margin-top: 0; }
 .doc p,
 .doc li,
 .doc dd { color: #2f3b34; }
