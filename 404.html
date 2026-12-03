@@ -10,9 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <main class="section wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <main id="main" class="section wrap">
     <a class="brand" href="/" aria-label="LootFast, trang chủ">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 44 44 20M22 20h22v22"/></svg>
       <span>lootfast<span class="brand-dot">.</span></span>
@@ -22,5 +29,40 @@
     <p class="lead">Trang bạn tìm có thể đã được chuyển hoặc không còn tồn tại.</p>
     <a class="button" href="/">Về trang chủ</a>
   </main>
+
+  <footer class="footer wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="LootFast, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 44 44 20M22 20h22v22"/></svg>
+          <span>lootfast<span class="brand-dot">.</span></span>
+        </a>
+        <p>Bữa ngon cuối ngày. Giá trị mỗi ngày.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-label="Khám phá LootFast">
+          <p class="footer-title">Khám phá</p>
+          <a href="/#benefits">Vì sao LootFast?</a>
+          <a href="/#how">Cách sử dụng</a>
+          <a href="/#faq">Câu hỏi thường gặp</a>
+          <a href="/#download">Ứng dụng</a>
+        </nav>
+        <nav class="footer-col" aria-label="Pháp lý">
+          <p class="footer-title">Pháp lý</p>
+          <a href="/privacy">Chính sách bảo mật</a>
+          <a href="/terms">Điều khoản sử dụng</a>
+          <a href="/delete-account">Xóa tài khoản</a>
+        </nav>
+        <div class="footer-col">
+          <p class="footer-title">Hỗ trợ</p>
+          <a class="footer-mail" href="mailto:support@lootfast.id.vn">support@lootfast.id.vn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> LootFast · Đặt giữ suất ăn, tự đến nhận tại cửa hàng</span>
+      <a href="#main" class="to-top">Về đầu trang <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </footer>
 </body>
 </html>

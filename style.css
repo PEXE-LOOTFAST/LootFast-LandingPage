@@ -835,15 +835,6 @@ details[open] .faq-toggle::after { transform: rotate(0deg); }
 }
 .footer-brand p { margin-top: 14px; color: var(--muted); font-size: 15px; }
 
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  font-size: 15px;
-  font-weight: 500;
-}
-.footer-nav a:hover { color: var(--green); }
-
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
