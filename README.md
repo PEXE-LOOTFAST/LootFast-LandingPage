@@ -29,6 +29,22 @@ Import repo `PEXE-LOOTFAST/LootFast-LandingPage`. Chọn framework `Other`, root
 - Địa chỉ API nằm duy nhất ở `API_BASE_URL` đầu `app.js`. Backend phải cho phép origin của trang (ví dụ `https://lootfast.id.vn`) trong `CORS_ALLOWED_ORIGINS`, nếu không form sẽ báo lỗi kết nối.
 - Form xóa: gửi email → `POST /public/account-deletion/otp` (luôn 202, không lộ email có tài khoản hay không) → nhập mã → `POST /public/account-deletion/requests`. Máy chủ Render có thể mất khoảng 2 phút để khởi động: trang hiện "Đang kết nối máy chủ…", chờ tối đa 150 giây rồi cho thử lại.
 
+## Mua gói nâng cấp (`/upgrade`)
+
+`upgrade.html` + `upgrade.js`: đăng nhập bằng email/mật khẩu → chọn gói đang mở bán → đồng ý điều khoản → thanh toán VNPAY. Gói Premium và gói Người bán Cao cấp chỉ bán ở đây; ứng dụng Android không bán và **không được** liên kết hay nhắc tới trang này (chính sách thanh toán của Google Play). Vì vậy trang không có trong menu hay footer của các trang khác.
+
+Luồng: `POST /auth/signin` → `GET /premium/plans?audience=` và `GET /premium/me/benefits?audience=` → `POST /premium/orders` (header `Idempotency-Key`) → `POST /premium/orders/{id}/payment-attempts` → chuyển sang `paymentUrl` của VNPAY → VNPAY về `GET /payments/vnpay/return` ở backend → backend chuyển về `/upgrade?orderId=…` → trang đọc `GET /premium/orders/{id}` cho tới khi IPN xác nhận. Trang không tự ghi nhận thanh toán; token chỉ lưu trong `sessionStorage` của tab.
+
+Cấu hình cần có ở backend:
+
+- `CORS_ALLOWED_ORIGINS` có `https://lootfast.id.vn`.
+- `VNPAY_ENABLED=true` cùng `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`, `VNPAY_PAYMENT_URL` của môi trường thật.
+- `VNPAY_RETURN_URL=https://<backend>/api/v1/payments/vnpay/return`; URL IPN `https://<backend>/api/v1/payments/vnpay/ipn` khai báo trong cổng merchant VNPAY.
+- `VNPAY_FE_RESULT_URL=https://lootfast.id.vn/upgrade` (URL cố định, không query).
+- Admin công bố gói (`/admin/premium/plans`) gắn với phiên bản Điều khoản đang hiệu lực; chưa có gói thì trang báo "chưa mở bán".
+
+Chưa hỗ trợ đăng nhập Google trên trang này; người chỉ dùng Google phải đặt mật khẩu trước.
+
 ## Trước khi công bố
 
 - Cập nhật link tải app thật và trạng thái phát hành tại `#download`, CTA và FAQ trong `index.html`.
@@ -40,6 +56,7 @@ Import repo `PEXE-LOOTFAST/LootFast-LandingPage`. Chọn framework `Other`, root
 
 - `index.html`: nội dung và SEO
 - `privacy.html`, `terms.html`, `delete-account.html`: trang pháp lý và yêu cầu xóa tài khoản
+- `upgrade.html`, `upgrade.js`: mua gói nâng cấp qua VNPAY (dùng `API_BASE_URL` của `app.js`)
 - `style.css`: giao diện responsive, trạng thái focus, reduced motion
 - `app.js`: menu di động, hiệu ứng xuất hiện, đánh dấu mục đang đọc, năm bản quyền, form xóa tài khoản
 - `404.html`: trang lỗi
