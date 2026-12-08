@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nâng cấp tài khoản LootFast</title>
+  <meta name="description" content="Nâng cấp tài khoản LootFast lên gói Premium cho người mua hoặc gói Người bán Cao cấp, thanh toán qua VNPAY.">
+  <meta name="theme-color" content="#16794b">
+  <link rel="canonical" href="https://lootfast.id.vn/upgrade">
+  <meta property="og:title" content="Nâng cấp tài khoản LootFast">
+  <meta property="og:description" content="Mua gói Premium hoặc gói Người bán Cao cấp, thanh toán qua VNPAY.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/upgrade.js" defer></script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 10h18M8 2.5v4M16 2.5v4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.4v.1"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Đến nội dung chính</a>
+
+  <header class="nav" data-nav>
+    <a class="brand" href="/" aria-label="LootFast, trang chủ">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 44 44 20M22 20h22v22"/></svg>
+      <span>lootfast<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Mở menu"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Điều hướng chính">
+      <a href="/privacy">Chính sách bảo mật</a>
+      <a href="/terms">Điều khoản</a>
+      <a class="button button-sm" href="/">Về trang chủ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero wrap" aria-labelledby="page-title">
+      <p class="eyebrow">Gói nâng cấp</p>
+      <h1 id="page-title">Nâng cấp tài khoản <span class="highlight">LootFast</span></h1>
+      <p class="lead">Đăng nhập bằng tài khoản LootFast của bạn, chọn gói và thanh toán qua VNPAY. Gói được kích hoạt ngay khi VNPAY xác nhận thanh toán và dùng được luôn trong ứng dụng.</p>
+      <ul class="page-meta">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg>Thanh toán qua <strong>VNPAY</strong></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>LootFast <strong>không lưu</strong> thông tin thẻ</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Kích hoạt <strong>tự động</strong></li>
+      </ul>
+    </section>
+
+    <section class="wrap page-section request" aria-label="Mua gói nâng cấp">
+      <div class="request-card" id="nang-cap" data-upgrade>
+        <ol class="form-steps" aria-label="Các bước nâng cấp">
+          <li data-step-dot="signin" aria-current="step"><b>1</b>Đăng nhập</li>
+          <li data-step-dot="plans"><b>2</b>Chọn gói</li>
+          <li data-step-dot="result"><b>3</b>Kết quả</li>
+        </ol>
+
+        <form data-step="signin" novalidate aria-labelledby="step-signin-title">
+          <h2 id="step-signin-title" tabindex="-1">Đăng nhập</h2>
+          <p class="form-intro">Dùng email và mật khẩu của tài khoản LootFast. Trang này chưa hỗ trợ đăng nhập bằng Google.</p>
+          <div class="field">
+            <label for="upgrade-email">Email</label>
+            <input class="input" id="upgrade-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="255" required placeholder="ban@example.com" aria-describedby="upgrade-email-error">
+            <p class="field-error" id="upgrade-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="upgrade-password">Mật khẩu</label>
+            <input class="input" id="upgrade-password" name="password" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="upgrade-password-error">
+            <p class="field-error" id="upgrade-password-error" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Đăng nhập <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+
+        <div data-step="plans" hidden>
+          <h2 id="step-plans-title" tabindex="-1">Chọn gói</h2>
+          <p class="form-intro">Đang đăng nhập: <strong data-account></strong> · <button class="link-button" type="button" data-signout>Đăng xuất</button></p>
+          <div class="plan-list" data-plan-list></div>
+        </div>
+
+        <div data-step="result" hidden>
+          <span class="done-icon" data-result-icon><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h2 id="step-result-title" tabindex="-1" data-result-title></h2>
+          <p class="done-due" data-result-due hidden><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Dùng đến <strong data-result-until></strong></span></p>
+          <p data-result-detail></p>
+          <div class="form-actions">
+            <button class="button" type="button" data-result-refresh hidden>Kiểm tra lại</button>
+            <button class="button button-ghost" type="button" data-result-back>Về danh sách gói</button>
+          </div>
+        </div>
+
+        <div class="form-status" data-status hidden>
+          <span class="spinner" data-status-spinner aria-hidden="true"></span>
+          <svg class="icon" data-status-icon aria-hidden="true" hidden><use href="#i-alert"/></svg>
+          <div class="form-status-body">
+            <strong data-status-title></strong>
+            <span class="form-status-detail" data-status-detail></span>
+            <button class="button button-sm" type="button" data-retry hidden>Thử lại</button>
+          </div>
+        </div>
+        <p class="visually-hidden" role="status" data-live></p>
+
+        <noscript>
+          <p class="form-status" data-tone="error">Trình duyệt đang tắt JavaScript nên không mua gói được. Hãy bật JavaScript rồi tải lại trang.</p>
+        </noscript>
+      </div>
+
+      <aside class="request-aside" aria-labelledby="how-title">
+        <div>
+          <h2 id="how-title">Thanh toán diễn ra thế nào</h2>
+          <ol class="timeline">
+            <li>
+              <strong>Chuyển sang VNPAY</strong>
+              <p>Bạn đồng ý điều khoản của gói rồi được chuyển sang trang VNPAY để trả bằng thẻ ATM, thẻ quốc tế hoặc ví. Mỗi đơn giữ giá trong 15 phút.</p>
+            </li>
+            <li>
+              <strong>Quay lại trang này</strong>
+              <p>VNPAY đưa bạn về đây. Trang chờ máy chủ LootFast nhận xác nhận từ VNPAY rồi báo kết quả.</p>
+            </li>
+            <li>
+              <strong>Dùng ngay trong ứng dụng</strong>
+              <p>Gói gắn với tài khoản của bạn. Mở lại ứng dụng LootFast là thấy quyền lợi mới.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="help-card">
+          <p><strong>Đã trừ tiền nhưng gói chưa kích hoạt?</strong> Đơn có thể đang được đối soát với VNPAY. Gửi email tới <a href="mailto:support@lootfast.id.vn?subject=G%C3%B3i%20n%C3%A2ng%20c%E1%BA%A5p%20LootFast">support@lootfast.id.vn</a> kèm email tài khoản và thời gian thanh toán.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="LootFast, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M20 44 44 20M22 20h22v22"/></svg>
+          <span>lootfast<span class="brand-dot">.</span></span>
+        </a>
+        <p>Bữa ngon cuối ngày. Giá trị mỗi ngày.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-label="Khám phá LootFast">
+          <p class="footer-title">Khám phá</p>
+          <a href="/#benefits">Vì sao LootFast?</a>
+          <a href="/#how">Cách sử dụng</a>
+          <a href="/#faq">Câu hỏi thường gặp</a>
+          <a href="/#download">Ứng dụng</a>
+        </nav>
+        <nav class="footer-col" aria-label="Pháp lý">
+          <p class="footer-title">Pháp lý</p>
+          <a href="/privacy">Chính sách bảo mật</a>
+          <a href="/terms">Điều khoản sử dụng</a>
+          <a href="/delete-account">Xóa tài khoản</a>
+        </nav>
+        <div class="footer-col">
+          <p class="footer-title">Hỗ trợ</p>
+          <a class="footer-mail" href="mailto:support@lootfast.id.vn">support@lootfast.id.vn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> LootFast · Đặt giữ suất ăn, tự đến nhận tại cửa hàng</span>
+      <a href="#main" class="to-top">Về đầu trang <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1330,6 +1330,30 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.5; }
 .done-due strong { font-weight: 800; }
 .request-card [data-step="done"] > p:not(.done-due) { margin-top: 14px; color: var(--muted); }
 
+/* Upgrade (/upgrade) */
+.request-card [data-step="result"] > p:not(.done-due) { margin-top: 14px; color: var(--muted); }
+.done-icon[data-tone="wait"] { background: var(--lime); color: var(--green-900); }
+.done-icon[data-tone="fail"] { background: var(--deal-bg); color: var(--deal-ink); }
+.plan-list { display: grid; gap: 28px; margin-top: 26px; }
+.plan-group { display: grid; gap: 14px; }
+.plan-group h3 { font-size: 1.15rem; letter-spacing: -.02em; }
+.plan-active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
+.plan-card {
+  padding: clamp(18px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.plan-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.plan-head h4 { margin: 0; font-size: 1.1rem; }
+.plan-price { color: var(--muted); }
+.plan-price strong { color: var(--green); font-size: 1.35rem; font-weight: 800; }
+.plan-description { margin-top: 8px; color: var(--muted); }
+.plan-benefits { display: grid; gap: 6px; margin: 14px 0 0; padding-left: 20px; }
+.plan-card .check { margin-top: 18px; }
+.plan-card .check a { color: var(--green); font-weight: 600; }
+.plan-card .form-actions { margin-top: 18px; }
+
 .request-aside { display: grid; gap: 20px; }
 .request-aside h2 { font-size: clamp(1.4rem, 1.15rem + .9vw, 1.8rem); letter-spacing: -.03em; }
 .timeline {
